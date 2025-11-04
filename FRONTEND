@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fake Product Detector</title>
+  <style>
+    body {
+      font-family: "Poppins", sans-serif;
+      background: #f5f6fa;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+    .container {
+      background: #fff;
+      padding: 30px;
+      width: 350px;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+      text-align: center;
+    }
+    h1 {
+      margin-bottom: 20px;
+      color: #2d3436;
+    }
+    p {
+      font-size: 14px;
+      color: #636e72;
+    }
+    input {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #b2bec3;
+      border-radius: 5px;
+      font-size: 16px;
+    }
+    button {
+      width: 100%;
+      margin-top: 15px;
+      padding: 10px;
+      background-color: #0984e3;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #74b9ff;
+    }
+    .result {
+      margin-top: 20px;
+      padding: 15px;
+      border-radius: 8px;
+      font-size: 18px;
+      font-weight: bold;
+      display: none;
+    }
+    .real {
+      background-color: #d4edda;
+      color: #155724;
+      display: block;
+    }
+    .fake {
+      background-color: #f8d7da;
+      color: #721c24;
+      display: block;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>🕵️‍♂️ Fake Product Detector</h1>
+    <p>Enter or scan the product code to verify authenticity.</p>
+
+    <input type="text" id="barcodeInput" placeholder="Enter code e.g. PRD12345" />
+    <button onclick="checkProduct()">Check Product</button>
+
+    <div id="result" class="result"></div>
+  </div>
+
+  <script>
+    // 🗂️ Sample product database
+    const validProducts = {
+      "PRD12345": { name: "Nike Running Shoes", brand: "Nike", status: "real" },
+      "PRD67890": { name: "Samsung Galaxy S22", brand: "Samsung", status: "real" },
+      "PRD24680": { name: "Levi's Denim Jacket", brand: "Levi's", status: "real" },
+      "PRD13579": { name: "Boat Earbuds 141", brand: "Boat", status: "real" }
+    };
+
+    // 🧠 Function to check product validity
+    function checkProduct() {
+      const input = document.getElementById("barcodeInput").value.trim().toUpperCase();
+      const resultBox = document.getElementById("result");
+
+      if (input === "") {
+        resultBox.innerHTML = "⚠️ Please enter a product code!";
+        resultBox.className = "result fake";
+        resultBox.style.display = "block";
+        return;
+      }
+
+      const product = validProducts[input];
+
+      if (product) {
+        resultBox.className = "result real";
+        resultBox.innerHTML = `
+          ✅ <strong>Genuine Product</strong><br><br>
+          <b>Product Name:</b> ${product.name}<br>
+          <b>Brand:</b> ${product.brand}<br>
+          <b>Code:</b> ${input}
+        `;
+      } else {
+        resultBox.className = "result fake";
+        resultBox.innerHTML = `
+          ❌ <strong>Fake or Unregistered Product!</strong><br><br>
+          No record found for code: <b>${input}</b>
+        `;
+      }
+
+      resultBox.style.display = "block";
+    }
+  </script>
+</body>
+</html>
